@@ -31,7 +31,7 @@ spring:
     discovery:
       enabled: false
     config.server.git:
-      uri: https://github.dev/Prathamesh36/lovable-config-server
+      uri: https://github.com/Prathamesh36/lovable-config-server
       username: ${GIT_USERNAME}
       password: ${GIT_PASSWORD}
 
