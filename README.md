@@ -61,7 +61,7 @@ The redesigned implementation, built using six independent Java microservices to
 The following diagram illustrates the overall architecture of the AI Website Building Platform, including microservices communication, AI orchestration, event-driven messaging, storage infrastructure, and Kubernetes-based preview environments.
 
 <p align="center">
-  <img src="docs/system-architecture.webp"
+  <img src="doc/system-architecture.webp"
        alt="AI Website Building Platform Architecture"
        width="100%" />
 </p>
