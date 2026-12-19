@@ -3,36 +3,313 @@
 
 An AI-powered SaaS platform that transforms natural language prompts into fully functional, runnable web applications with live previews.
 
-Inspired by platforms like Bolt.new, this project is built from the ground up, covering the complete application generation lifecycle — from LLM orchestration and AI-powered code generation to containerized execution in isolated Kubernetes pods..
+Inspired by platforms like Lovable/Bolt.new, this project is built from the ground up, covering the complete application generation lifecycle — from LLM orchestration and AI-powered code generation to containerized execution in isolated Kubernetes pods.
 
+
+---
 
 ## 🛠️ Tech Stack
 
 **Backend**
- 
+
 ![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4-brightgreen?style=for-the-badge&logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring_Security-Authentication-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white)
+![REST API](https://img.shields.io/badge/REST-APIs-02569B?style=for-the-badge&logo=fastapi&logoColor=white)
 
 **AI Integration**
 
 ![Spring AI](https://img.shields.io/badge/Spring_AI-LLM_Orchestration-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
 
-**Messaging**
+**Real-Time Communication**
 
-![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-Choreography_Saga-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
+![SSE](https://img.shields.io/badge/Server--Sent_Events-Real--Time_Streaming-FF6F00?style=for-the-badge&logo=socketdotio&logoColor=white)
 
 **Frontend**
 
-![React](https://img.shields.io/badge/React-TypeScript-3178C6?style=for-the-badge&logo=react&logoColor=white)
+![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-Frontend-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Dynamic_Rendering-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-**Containerization & Orchestration**
+**Data & Storage**
 
-![Kubernetes](https://img.shields.io/badge/Kubernetes-GKE-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-Project_URL_Storage-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 
-**DevOps**
+**Build & Development**
 
-![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-Build_Tool-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+![Git](https://img.shields.io/badge/Git-Version_Control-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github&logoColor=white)
+![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-IDE-000000?style=for-the-badge&logo=intellijidea&logoColor=white)
+![Postman](https://img.shields.io/badge/Postman-API_Testing-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+---
 
+## ✨ Features
+
+### 🤖 AI-Powered Code Generation
+
+* Generate React applications from natural-language prompts.
+* Uses **Spring AI** to integrate generative AI capabilities.
+* Processes structured prompts to improve generated code quality.
+* Generates ready-to-run React application code dynamically.
+
+### ⚡ Real-Time AI Code Streaming
+
+Taskly uses **Server-Sent Events (SSE)** to stream AI-generated code to the frontend in real time.
+
+Instead of waiting for the entire AI response, users can see the generated code progressively.
+
+```text
+AI Model
+   │
+   │ Generated Code
+   ▼
+Spring Boot Backend
+   │
+   │ SSE Stream
+   ▼
+React Frontend
+   │
+   ▼
+Real-Time Code Display
+```
+
+This improves the perceived responsiveness of the application during AI generation.
+
+---
+
+## 🖥️ Live Application Preview
+
+Taskly provides an in-browser preview environment for generated React applications.
+
+The workflow is:
+
+```text
+Natural Language Prompt
+          │
+          ▼
+     AI Generation
+          │
+          ▼
+    React Source Code
+          │
+          ▼
+   Compile / Execute
+          │
+          ▼
+    Live Application
+       Preview
+```
+
+Users can therefore move from an idea to a working application without manually creating the initial project structure.
+
+---
+
+## 🔧 Automatic Code Repair
+
+AI-generated code may sometimes contain syntax or implementation issues.
+
+Taskly includes an automatic repair mechanism that helps identify and correct generated code problems before the application is presented for preview.
+
+This improves the reliability of AI-generated applications and reduces the need for manual corrections.
+
+---
+
+## 🔐 Authentication & Authorization
+
+The backend APIs are secured using **Spring Security**.
+
+Security functionality includes:
+
+* User authentication
+* Authorization
+* Role-Based Access Control (RBAC)
+* Protected REST APIs
+* Project-level access control
+
+---
+
+## 📧 Email Invitation Workflow
+
+Taskly supports an email-based invitation workflow that allows users to invite other users to collaborate on projects.
+
+The workflow can be represented as:
+
+```text
+Project Owner
+     │
+     │ Send Invitation
+     ▼
+Email Invitation
+     │
+     ▼
+Invited User
+     │
+     ▼
+Project Access
+```
+
+---
+
+## 🔗 Generated Project URLs
+
+One of the important parts of Taskly is storing the URLs of generated projects.
+
+When Taskly creates and makes a generated application available, the resulting **project URL is stored in Redis**.
+
+```text
+Generated Application
+        │
+        ▼
+   Project URL
+        │
+        ▼
+      Redis
+        │
+        ▼
+ Retrieve Project URL
+        │
+        ▼
+ Access Generated App
+```
+
+### Redis Usage
+
+Redis is primarily used in Taskly for:
+
+* Storing generated project URLs
+* Quickly retrieving project URLs
+* Providing fast access to generated application locations
+
+This allows the application to efficiently map generated projects to their accessible URLs.
+
+---
+
+## 💳 Token-Based AI Usage
+
+Taskly uses a token-based model to monitor AI consumption.
+
+The system can track AI usage and apply generation limits based on the user's subscription tier.
+
+```text
+User
+ │
+ ▼
+AI Generation Request
+ │
+ ▼
+Token Consumption
+ │
+ ▼
+Usage Tracking
+ │
+ ▼
+Subscription Limit
+ │
+ ├── Within Limit
+ │       │
+ │       ▼
+ │   Generate App
+ │
+ └── Limit Exceeded
+         │
+         ▼
+      Reject Request
+```
+
+This provides the foundation for implementing usage-based AI billing and subscription plans.
+
+---
+
+## 🏗️ System Architecture
+
+
+<img width="741" height="570" alt="image" src="https://github.com/user-attachments/assets/67bd27d1-e1b8-4389-85be-da4df83c501a" />
+
+
+
+
+---
+
+## 🔄 Application Workflow
+
+### Step 1 — Enter Prompt
+
+The user describes the application they want to create.
+
+Example:
+
+```text
+Create a task management application with a dashboard,
+sidebar navigation, task creation, and task filtering.
+```
+
+### Step 2 — Backend Processing
+
+The React frontend sends the prompt to the Spring Boot backend through a REST API.
+
+### Step 3 — AI Code Generation
+
+Spring AI processes the prompt and communicates with the configured AI model to generate the required React application.
+
+### Step 4 — Real-Time Streaming
+
+The generated response is streamed back to the frontend using SSE.
+
+```text
+AI Response
+    │
+    ├── Code chunk 1 ──► Frontend
+    ├── Code chunk 2 ──► Frontend
+    ├── Code chunk 3 ──► Frontend
+    ├── Code chunk 4 ──► Frontend
+    │
+    ▼
+Complete React Application
+```
+
+### Step 5 — Code Repair
+
+The generated code is checked and automatic repair mechanisms are used when necessary.
+
+### Step 6 — Application Preview
+
+The generated React application is compiled and rendered in the browser.
+
+### Step 7 — Project URL Storage
+
+The generated application's project URL is stored in **Redis**, allowing it to be retrieved efficiently.
+
+---
+
+## 🧪 Example Prompt
+
+Try a prompt such as:
+
+```text
+Create a modern expense tracker with a dashboard,
+monthly spending statistics, category filters,
+and a form to add new expenses.
+```
+
+Taskly processes the prompt, generates the React application, streams the generated code in real time, and provides a live preview.
+
+---
+
+## 📈 Key Engineering Highlights
+
+* Built an AI-powered application generation workflow using **Spring AI**.
+* Implemented **SSE-based real-time AI code streaming**.
+* Developed dynamic **React application generation and live preview**.
+* Implemented automatic code repair for generated applications.
+* Designed secure REST APIs using **Spring Security**.
+* Implemented **Role-Based Access Control (RBAC)**.
+* Integrated **Redis for generated project URL storage and fast retrieval**.
+* Built an email-based project invitation workflow.
+* Implemented token-based AI usage tracking and generation limits.
+* Designed the application as a full-stack SaaS-style platform.
+
+---
 
 ## Architectural Evolution
 
@@ -303,49 +580,8 @@ distributed-lovable/
     ├── services/                     # Microservice deployments
     └── proxy/                        # Node.js preview proxy
 ```
-### Running the Project
-Follow these instructions to set up and run the project locally.
-
-### Prerequisites
-
-Make sure the following tools and services are installed or available:
-
-| Tool / Service | Purpose |
-|---|---|
-| Java | Backend application development |
-| Maven | Backend dependency management and builds |
-| Node.js and npm | Frontend and preview application runtime |
-| Docker | Containerization |
-| Kubernetes | Preview environment orchestration |
-| kubectl | Kubernetes cluster management |
-| PostgreSQL | Relational database |
-| Apache Kafka | Asynchronous event-driven communication |
-| Redis | Caching and preview route management |
-| MinIO | Object storage for generated project files |
-| Stripe Account | Subscription and payment integration |
-| LLM Provider API Key | AI-powered code generation |
-
-### Configuration
-
-Configure the required environment variables for the backend services before starting the application.
-
-The configuration includes:
-
-- Database connection details
-- Kafka bootstrap server
-- Redis connection details
-- MinIO endpoint and access credentials
-- JWT secret
-- Stripe API secret and webhook signing secret
-- LLM provider API key
-- Git credentials for Spring Cloud Config Server, if required
-
-Use environment variables or local environment configuration files to provide these values.
-
-**Important:** Never commit `.env` files, API keys, passwords, JWT secrets, or other sensitive credentials to GitHub.
 
 ### Running the Project
-
 
 ## Getting Started
 
@@ -388,45 +624,6 @@ The configuration includes:
 Use environment variables or local environment configuration files to provide these values.
 
 **Important:** Never commit `.env` files, API keys, passwords, JWT secrets, or other sensitive credentials to GitHub.
-
-### Running It Locally
-
-
-Follow these instructions to set up and run the project locally.
-
-### Prerequisites
-
-Make sure the following tools and services are installed or available:
-
-| Tool / Service | Purpose |
-|---|---|
-| Java | Backend application development |
-| Maven | Backend dependency management and builds |
-| Node.js and npm | Frontend and preview application runtime |
-| Docker | Containerization |
-| Kubernetes | Preview environment orchestration |
-| kubectl | Kubernetes cluster management |
-| PostgreSQL | Relational database |
-| Apache Kafka | Asynchronous event-driven communication |
-| Redis | Caching and preview route management |
-| MinIO | Object storage for generated project files |
-| Stripe Account | Subscription and payment integration |
-| LLM Provider API Key | AI-powered code generation |
-
-### Configuration
-
-Configure the required environment variables for the backend services before starting the application.
-
-The configuration includes:
-
-- Database connection details
-- Kafka bootstrap server
-- Redis connection details
-- MinIO endpoint and access credentials
-- JWT secret
-- Stripe API secret and webhook signing secret
-- LLM provider API key
-- Git credentials for Spring Cloud Config Server, if required
 
 ## Future Improvements
 
